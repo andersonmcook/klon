@@ -42,8 +42,6 @@ defprotocol Klon.Clonable do
 
   alias Ecto.{Changeset, Multi, Schema}
 
-  @fallback_to_any Application.compile_env(:klon, :allow_fallback_to_any, true)
-
   @typedoc """
   Parameters passed to `changeset/2`.
   """

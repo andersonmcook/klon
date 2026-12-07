@@ -40,6 +40,8 @@ defmodule Klon.MixProject do
     ]
   end
 
+  # Fixes unimplemented protocol warnings.
+  defp elixirc_paths(:dev), do: ["lib", "test/support/schemas"]
   defp elixirc_paths(:test), do: ["lib", "test/support"]
   defp elixirc_paths(_env), do: ["lib"]
 
