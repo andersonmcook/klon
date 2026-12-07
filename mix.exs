@@ -12,7 +12,6 @@ defmodule Klon.MixProject do
       deps: deps(),
       elixirc_paths: elixirc_paths(Mix.env()),
       aliases: aliases(),
-      preferred_cli_env: ["ecto.reset": :test],
 
       # Docs
       name: "Klon",
@@ -26,6 +25,10 @@ defmodule Klon.MixProject do
     ]
   end
 
+  def cli do
+    [preferred_envs: ["ecto.reset": :test]]
+  end
+
   defp deps do
     [
       {:credo, "~> 1.7", only: ~w(dev test)a, runtime: false},
@@ -37,6 +40,8 @@ defmodule Klon.MixProject do
     ]
   end
 
+  # Fixes unimplemented protocol warnings.
+  defp elixirc_paths(:dev), do: ["lib", "test/support/schemas"]
   defp elixirc_paths(:test), do: ["lib", "test/support"]
   defp elixirc_paths(_env), do: ["lib"]
 
