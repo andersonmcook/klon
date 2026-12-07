@@ -12,7 +12,6 @@ defmodule Klon.MixProject do
       deps: deps(),
       elixirc_paths: elixirc_paths(Mix.env()),
       aliases: aliases(),
-      preferred_cli_env: ["ecto.reset": :test],
 
       # Docs
       name: "Klon",
@@ -24,6 +23,10 @@ defmodule Klon.MixProject do
     [
       extra_applications: [:logger]
     ]
+  end
+
+  def cli do
+    [preferred_envs: ["ecto.reset": :test]]
   end
 
   defp deps do
